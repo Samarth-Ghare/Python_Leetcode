@@ -1,18 +1,24 @@
 class Solution:
     def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
-        into = defaultdict(list)
-        for a, b in pairs:
-            into[b].append(a)
-
-        exists = Counter(map(itemgetter(0), pairs))
-        last = next((b for b in into if len(into[b]) > exists[b]), pairs[0][1])
-
-        ans, stack = [], [last]
+        adj = defaultdict(list)
+        deg = defaultdict(int)
+        for u, v in pairs:
+            adj[v].append(u)
+            deg[v] += 1
+            deg[u] -= 1
+        for v, d in deg.items():
+            if d == 1:
+                break
+        ans = []
+        stack = [v]
+        prev = None
         while stack:
-            if starts := into[stack[-1]]:
-                stack.append(starts.pop())
+            v = stack[-1]
+            us = adj[v]
+            if us:
+                stack.append(us.pop())
+            elif prev is None:
+                prev = stack.pop()
             else:
-                a = stack.pop()
-                if stack:
-                    ans.append((a, stack[-1]))
+                ans.append((prev, prev := stack.pop()))
         return ans
