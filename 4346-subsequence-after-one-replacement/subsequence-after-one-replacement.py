@@ -1,20 +1,29 @@
 class Solution:
     def canMakeSubsequence(self, s: str, t: str) -> bool:
-        n, m = len(s), len(t)
-        pre = [m + 1] * (n + 1)
-        suf = [-1] * (n + 1)
+        i, j,  n = 0, 0, len(s)
+        for ch in t:
+            if ch == s[i]:
+                i += 1
+                if i == n:
+                    return True
+                if j < i:
+                    j = i
+                    continue
+            elif i == j:
+                # print(ch, s[i], s[j], i, j)
+                j += 1
+                if j == n:
+                    return True
+                continue
+            if ch == s[j]:
+                # print(ch, s[i], s[j], i, j)
+                j += 1
+                if j == n:
+                    # print(1111)
+                    return True
+            # print(ch, s[i], s[j], i, j)
+        return False
 
-        pre[0] = 0
-        k = 0
-        for j in range(m):
-            if k < n and t[j] == s[k]:
-                k += 1
-                pre[k] = j + 1
 
-        suf[n] = m
-        k = n
-        for j in range(m - 1, -1, -1):
-            if k > 0 and t[j] == s[k-1]:
-                k -= 1
-                suf[k] = j
-        return any(pre[p] < suf[p+1] for p in range(n))
+
+        
