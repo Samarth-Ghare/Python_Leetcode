@@ -1,11 +1,23 @@
 class Solution:
     def subArrayRanges(self, nums: List[int]) -> int:
-        ans = 0
-        for i in range(len(nums)):
-            lo = hi = nums[i]
-            for j in range(i + 1, len(nums)):
-                lo = min(lo, nums[j])
-                hi = max(hi, nums[j])
-                ans += hi - lo
+        stack=[]
+        n=len(nums)
+        max_sum=0
+        min_sum=0
+        for i in range(n+1):
+            while stack and (i==n or nums[stack[-1]] <= nums[i]):
+                mid = stack.pop()
+                left=stack[-1] if stack else -1
+                max_sum += (i-mid)*(mid-left)*nums[mid]
+            stack.append(i)
 
-        return ans
+        stack.pop()
+
+        for i in range(n+1):
+            while stack and (i==n or nums[stack[-1]] >= nums[i]):
+                mid = stack.pop()
+                left=stack[-1] if stack else -1
+                min_sum += (i-mid)*(mid-left)*nums[mid]
+            stack.append(i)
+
+        return max_sum - min_sum
