@@ -1,10 +1,14 @@
+import numpy as np
+
 class Solution:
     def appealSum(self, s: str) -> int:
-        n, last, ans  = len(s), {}, 0
-        for i, c in enumerate(s):
-            starts = i - last.get(c, -1)
-            ends = n - i
-            ans += starts * ends
-            last[c] = i
+        n = len(s)
+        idx = np.frombuffer(s.encode("ascii"), dtype=np.uint8) - 97
 
-        return ans
+        prev = np.full(n, -1, dtype = np.int64)
+        for c in range(26):
+            occ = np.flatnonzero(idx == c)
+            if occ.size > 1:
+                prev[occ[1:]] = occ[:-1]
+        right = np.arange(n, 0, -1, dtype=np.int64)
+        return int((n-1) * n * (n+1) // 6 - np.dot(right, prev))
