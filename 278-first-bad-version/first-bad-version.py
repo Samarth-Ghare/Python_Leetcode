@@ -1,6 +1,17 @@
 # The isBadVersion API is already defined for you.
 # def isBadVersion(version: int) -> bool:
-from bisect import bisect_left
+
 class Solution:
     def firstBadVersion(self, n: int) -> int:
-        return bisect_left(range(n), True, 1, key=isBadVersion)
+        lo, hi = 0, n - 1
+        ans = n
+
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            if isBadVersion(mid):
+                ans = mid
+                hi = mid - 1
+            else:
+                lo = mid + 1
+
+        return ans
